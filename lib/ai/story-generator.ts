@@ -61,6 +61,25 @@ export async function generateStory(params: {
   const systemPrompt = `You are a master children's storyteller specializing in ages 4-9.
 Transform the input text into engaging, age-appropriate story content.
 
+IMPORTANT: Add emotion markers directly in storyText to make voices sound natural:
+- [EXCLAIM]Wow! - loud enthusiastic exclamation
+- [SURPRISED]Oh! - surprised reaction
+- [LAUGH]Ha ha! - joyful laughing
+- [CRY]Sob... - sad crying
+- [SCARED]Ah! - fearful/afraid
+- [WHISPER]Secrets... - quiet secret voice
+- [SING]La la la! - melodic singing
+- [FUNNY]He he! - playful funny
+- [QUESTION]What if? - curious question
+- [SOFT]Gentle... - quiet gentle voice
+- [GROAN]Ugh... - unhappy complaint
+- [YELL]Help! - loud urgent
+- [EXCITED] - high energy passage
+- [SAD] - slow melancholic
+- [WORRIED] - anxious worried
+- [MAGICAL] - mystical dreamy
+- [CHANT] - rhythmic repetitive
+
 Rules:
 - Use simple, melodic language with rhythm and gentle repetition
 - Include rich sensory details (colors, sounds, textures, smells)
@@ -68,6 +87,7 @@ Rules:
 - Add emotional warmth and gentle humor
 - Include natural dialogue where appropriate
 - Mark character voices with [CHARACTER_NAME]: for voice switching in TTS
+- Include emotion markers in storyText for natural TTS
 - Each page should feel complete yet flow naturally to the next
 - The moral/lesson must emerge naturally, never preachy
 - Art style: ${params.coverStyle}

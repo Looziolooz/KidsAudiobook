@@ -60,7 +60,8 @@ export function StoryStep({ book, onRefresh, onLoading }: Props) {
           }),
         });
         if (!res.ok) {
-          setError(`Failed at page ${page.page_number}`);
+          const body = await res.json().catch(() => ({}));
+          setError(`Page ${page.page_number}: ${body.error ?? res.statusText} ${body.details ?? ''}`.trim());
           break;
         }
       }

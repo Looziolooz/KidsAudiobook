@@ -2,8 +2,21 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  serverExternalPackages: ['edge-tts', 'fluent-ffmpeg', 'ffmpeg-static', 'sharp'],
-  webpack: (config) => {
+  experimental: {
+    serverComponentsExternalPackages: [
+      'edge-tts',
+      'edge-tts-universal',
+      'fluent-ffmpeg',
+      'ffmpeg-static',
+      'sharp',
+      'ws',
+      'uuid',
+    ],
+  },
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.externals = [...(config.externals || []), 'ws', 'uuid'];
+    }
     config.resolve = config.resolve || {};
     config.resolve.alias = {
       ...(config.resolve.alias || {}),

@@ -63,6 +63,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true, data: storyData });
   } catch (error) {
     console.error('[story] generation error:', error);
-    return NextResponse.json({ error: 'Failed to generate story' }, { status: 502 });
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    const isDev = process.env.NODE_ENV !== 'production';
+    return NextResponse.json(
+      { error: 'Failed to generate story', details: isDev ? message : undefined },
+      { status: 502 }
+    );
   }
 }

@@ -16,7 +16,8 @@ export const maxDuration = 300;
 
 function narratorVoiceFor(gender: string | null): VoiceType {
   if (gender === 'male') return 'narrator_male';
-  if (gender === 'child') return 'child';
+  if (gender === 'child_female') return 'child_female';
+  if (gender === 'child_male') return 'child_male';
   return 'narrator_female';
 }
 
@@ -99,6 +100,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true, language: body.language, results });
   } catch (error) {
     console.error('[generate/audio] error:', error);
-    return NextResponse.json({ error: 'Audio generation failed' }, { status: 502 });
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    const isDev = process.env.NODE_ENV !== 'production';
+    return NextResponse.json(
+      { error: 'Audio generation failed', details: isDev ? message : undefined },
+      { status: 502 }
+    );
   }
 }

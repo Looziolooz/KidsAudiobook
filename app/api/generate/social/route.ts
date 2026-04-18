@@ -1,14 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient, requireUser } from '@/lib/db/supabase-server';
-import { generateSocialKit } from '@/lib/media/social-kit';
+import { generateSocialKit, generateSocialPreview } from '@/lib/media/social-kit';
 import { rateLimit } from '@/lib/utils/rate-limit';
+import { SOCIAL_FORMATS, VIDEO_FORMATS } from '@/types';
 
 const requestSchema = z.object({
   bookId: z.string().uuid(),
+  platforms: z.array(z.string()).optional(),
+  generateAll: z.boolean().optional(),
 });
 
-export const maxDuration = 120;
+const fullSchema = requestSchema.extend({
+  quote: z.string().optional(),
+  author: z.string().optional(),
+});
+
+export const maxDuration = 300;
 
 export async function POST(request: NextRequest) {
   const user = await requireUser();
@@ -19,9 +27,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
   }
 
-  let body: z.infer<typeof requestSchema>;
+  let body: z.infer<typeof fullSchema>;
   try {
-    body = requestSchema.parse(await request.json());
+    body = fullSchema.parse(await request.json());
   } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
@@ -45,28 +53,42 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'No cover or page image available' }, { status: 400 });
   }
 
-  try {
-    const assets = await generateSocialKit({
-      bookId: book.id,
-      bookTitle: book.title,
-      coverImageUrl,
-    });
+  if (body.generateAll) {
+    try {
+      const assets = await generateSocialKit({
+        bookId: book.id,
+        bookTitle: book.title,
+        coverImageUrl,
+        quote: body.quote,
+        author: body.author,
+      });
 
-    await supabase
-      .from('social_kits')
-      .insert(
-        assets.map((a) => ({
-          book_id: book.id,
-          platform: a.platform,
-          asset_urls: [a.url],
-          captions: {},
-          hashtags: {},
-        }))
-      );
+      await supabase
+        .from('social_kits')
+        .insert(
+          assets.map((a) => ({
+            book_id: book.id,
+            platform: a.platform,
+            asset_urls: [a.url],
+            captions: {},
+            hashtags: {},
+          }))
+        );
 
-    return NextResponse.json({ success: true, assets });
-  } catch (error) {
-    console.error('[generate/social] error:', error);
-    return NextResponse.json({ error: 'Social kit generation failed' }, { status: 502 });
+      return NextResponse.json({ success: true, assets });
+    } catch (error) {
+      console.error('[generate/social] error:', error);
+      return NextResponse.json({ error: 'Social kit generation failed' }, { status: 502 });
+    }
   }
+
+  const platforms = body.platforms ?? Object.keys(SOCIAL_FORMATS);
+  const previews = await generateSocialPreview({
+    bookId: book.id,
+    bookTitle: book.title,
+    coverImageUrl,
+    platforms,
+  });
+
+  return NextResponse.json({ success: true, previews });
 }

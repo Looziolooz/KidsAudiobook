@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Loader2, Sparkles, Image as ImageIcon, Mic, Download, BookOpen, Play } from 'lucide-react';
+import { Loader2, Sparkles, Image as ImageIcon, Mic, Download, BookOpen, Play, Palette } from 'lucide-react';
 import type { AudioTimestamp, CoverStyle, Language, TargetAge } from '@/types';
 import { LANGUAGE_LABELS } from '@/types';
 import { PagesEditor } from './steps/pages-editor';
 import { StoryStep } from './steps/story-step';
+import { VisualBibleStep } from './steps/visual-bible-step';
 import { ImagesStep } from './steps/images-step';
 import { AudioStep } from './steps/audio-step';
 import { ExportStep } from './steps/export-step';
@@ -44,14 +45,15 @@ export interface DbBook {
   exports: Array<{ id: string; type: string; language: string | null; url: string | null; status: string }>;
 }
 
-type Step = 'pages' | 'story' | 'images' | 'audio' | 'export';
+type Step = 'pages' | 'story' | 'bible' | 'images' | 'audio' | 'export';
 
 const STEPS: Array<{ id: Step; label: string; icon: React.ReactNode }> = [
-  { id: 'pages',  label: 'Pages',   icon: <BookOpen className="h-4 w-4" /> },
-  { id: 'story',  label: 'Story',   icon: <Sparkles className="h-4 w-4" /> },
-  { id: 'images', label: 'Images',  icon: <ImageIcon className="h-4 w-4" /> },
-  { id: 'audio',  label: 'Audio',   icon: <Mic className="h-4 w-4" /> },
-  { id: 'export', label: 'Export',  icon: <Download className="h-4 w-4" /> },
+  { id: 'pages',  label: 'Pages',         icon: <BookOpen className="h-4 w-4" /> },
+  { id: 'story',  label: 'Story',         icon: <Sparkles className="h-4 w-4" /> },
+  { id: 'bible',  label: 'Visual Bible',  icon: <Palette className="h-4 w-4" /> },
+  { id: 'images', label: 'Images',        icon: <ImageIcon className="h-4 w-4" /> },
+  { id: 'audio',  label: 'Audio',         icon: <Mic className="h-4 w-4" /> },
+  { id: 'export', label: 'Export',        icon: <Download className="h-4 w-4" /> },
 ];
 
 export function BookWizardClient({ initialBook }: { initialBook: DbBook }) {
@@ -72,9 +74,10 @@ export function BookWizardClient({ initialBook }: { initialBook: DbBook }) {
     const pages = book.pages ?? [];
     const hasPages = pages.length > 0 && pages.every((p) => p.raw_text.trim());
     const hasStory = pages.length > 0 && pages.every((p) => p.story_data?.[book.primary_language]);
+    const hasBible = !!book.visual_bible;
     const hasImages = pages.length > 0 && pages.every((p) => p.image_url);
     const hasAudio = pages.length > 0 && pages.every((p) => p.audio_urls?.[book.primary_language]);
-    return { hasPages, hasStory, hasImages, hasAudio };
+    return { hasPages, hasStory, hasBible, hasImages, hasAudio };
   }, [book]);
 
   return (
@@ -106,6 +109,7 @@ export function BookWizardClient({ initialBook }: { initialBook: DbBook }) {
             const done =
               (s.id === 'pages' && completeness.hasPages) ||
               (s.id === 'story' && completeness.hasStory) ||
+              (s.id === 'bible' && completeness.hasBible) ||
               (s.id === 'images' && completeness.hasImages) ||
               (s.id === 'audio' && completeness.hasAudio);
             return (
@@ -139,6 +143,9 @@ export function BookWizardClient({ initialBook }: { initialBook: DbBook }) {
           )}
           {step === 'story' && (
             <StoryStep book={book} onRefresh={refreshBook} onLoading={setGlobalLoading} />
+          )}
+          {step === 'bible' && (
+            <VisualBibleStep book={book} onRefresh={refreshBook} onLoading={setGlobalLoading} />
           )}
           {step === 'images' && (
             <ImagesStep book={book} onRefresh={refreshBook} onLoading={setGlobalLoading} />

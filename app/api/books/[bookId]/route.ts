@@ -9,7 +9,7 @@ const updateSchema = z.object({
   primaryLanguage: z.enum(['en', 'sv', 'de', 'es', 'fr', 'it']).optional(),
   languages: z.array(z.enum(['en', 'sv', 'de', 'es', 'fr', 'it'])).min(1).max(6).optional(),
   coverStyle: z.enum(['watercolor', 'cartoon', 'storybook', 'manga']).optional(),
-  narratorGender: z.enum(['female', 'male', 'child']).optional(),
+  narratorGender: z.enum(['female', 'male', 'child_female', 'child_male']).optional(),
   visualBible: z.any().optional(),
   status: z.enum(['draft', 'generating', 'complete', 'error']).optional(),
 });

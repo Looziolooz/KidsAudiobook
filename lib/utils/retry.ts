@@ -1,10 +1,10 @@
 export const TIMEOUTS = {
-  gemini_text: 15_000,
-  replicate_image: 45_000,
-  edge_tts: 30_000,
-  pdf_export: 60_000,
-  video_export: 120_000,
-  epub_export: 90_000,
+  gemini_text: 30_000,
+  replicate_image: 120_000,
+  edge_tts: 60_000,
+  pdf_export: 120_000,
+  video_export: 180_000,
+  epub_export: 120_000,
 } as const;
 
 export interface RetryOptions {

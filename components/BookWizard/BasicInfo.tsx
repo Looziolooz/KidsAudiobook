@@ -22,7 +22,7 @@ const basicInfoSchema = z.object({
   targetAge: z.enum(['3-5', '5-7', '7-9', '9-12']),
   primaryLanguage: z.enum(['en', 'sv', 'de', 'es', 'fr', 'it']),
   coverStyle: z.enum(['watercolor', 'cartoon', 'storybook', 'manga']),
-  narratorGender: z.enum(['female', 'male', 'child']),
+  narratorGender: z.enum(['female', 'male', 'child_female', 'child_male']),
 });
 
 type BasicInfoForm = z.infer<typeof basicInfoSchema>;
@@ -192,8 +192,8 @@ export function BasicInfo({ initialData, onNext }: BasicInfoProps) {
             Narrator Voice
           </span>
         </Label>
-        <div className="grid grid-cols-3 gap-4">
-          {(['female', 'male', 'child'] as const).map((gender) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {(['female', 'male', 'child_female', 'child_male'] as const).map((gender) => (
             <label
               key={gender}
               className={`flex items-center justify-center p-4 border rounded-lg cursor-pointer transition-all ${
@@ -209,7 +209,7 @@ export function BasicInfo({ initialData, onNext }: BasicInfoProps) {
                 onChange={(e) => setValue('narratorGender', e.target.value as NarratorGender)}
                 className="sr-only"
               />
-              <span className="font-medium capitalize">{gender === 'child' ? 'Child Voice' : `${gender} Voice`}</span>
+              <span className="font-medium capitalize">{gender === 'child_female' ? 'Girl' : gender === 'child_male' ? 'Boy' : `${gender}`}</span>
             </label>
           ))}
         </div>

@@ -1,12 +1,12 @@
 export type TargetAge = '3-5' | '5-7' | '7-9' | '9-12';
 export type CoverStyle = 'watercolor' | 'cartoon' | 'storybook' | 'manga';
-export type NarratorGender = 'female' | 'male' | 'child';
+export type NarratorGender = 'female' | 'male' | 'child_female' | 'child_male';
 export type Language = 'en' | 'sv' | 'de' | 'es' | 'fr' | 'it';
 export type BookStatus = 'draft' | 'generating' | 'complete' | 'error';
 export type ExportType = 'pdf_small' | 'pdf_medium' | 'pdf_large' | 'epub' | 'video_youtube' | 'video_tiktok' | 'video_instagram';
 export type ExportStatus = 'pending' | 'generating' | 'ready' | 'error';
 export type Mood = 'joyful' | 'mysterious' | 'exciting' | 'calm' | 'funny' | 'magical';
-export type VoiceType = 'narrator_female' | 'narrator_male' | 'child' | 'villain' | 'old_female';
+export type VoiceType = 'narrator_female' | 'narrator_male' | 'child_male' | 'child_female' | 'villain' | 'old_female';
 
 export interface BookConfig {
   id?: string;
@@ -125,45 +125,51 @@ export const COVER_STYLE_LABELS: Record<CoverStyle, string> = {
 
 export const VOICE_MAP: Record<Language, Record<VoiceType, string>> = {
   en: {
-    narrator_female: 'en-US-JennyNeural',
-    narrator_male: 'en-US-GuyNeural',
-    child: 'en-US-AnaNeural',
+    narrator_female: 'en-US-EmmaMultilingualNeural',
+    narrator_male: 'en-US-BrianMultilingualNeural',
+    child_male: 'en-US-BrianNeural',
+    child_female: 'en-US-AnaNeural',
     villain: 'en-US-DavisNeural',
-    old_female: 'en-US-AriaNeural',
+    old_female: 'en-US-AvaMultilingualNeural',
   },
   sv: {
     narrator_female: 'sv-SE-SofieNeural',
     narrator_male: 'sv-SE-MattiasNeural',
-    child: 'sv-SE-SofieNeural',
+    child_male: 'sv-SE-MattiasNeural',
+    child_female: 'sv-SE-SofieNeural',
     villain: 'sv-SE-MattiasNeural',
     old_female: 'sv-SE-SofieNeural',
   },
   de: {
-    narrator_female: 'de-DE-KatjaNeural',
-    narrator_male: 'de-DE-ConradNeural',
-    child: 'de-DE-AmalaNeural',
-    villain: 'de-DE-BerndNeural',
-    old_female: 'de-DE-KatjaNeural',
+    narrator_female: 'de-DE-SeraphinaMultilingualNeural',
+    narrator_male: 'de-DE-FlorianMultilingualNeural',
+    child_male: 'de-DE-KillianNeural',
+    child_female: 'de-DE-AmalaNeural',
+    villain: 'de-DE-KillianNeural',
+    old_female: 'de-DE-SeraphinaMultilingualNeural',
   },
   es: {
     narrator_female: 'es-ES-ElviraNeural',
     narrator_male: 'es-ES-AlvaroNeural',
-    child: 'es-ES-IreneNeural',
+    child_male: 'es-ES-AlvaroNeural',
+    child_female: 'es-ES-XimenaNeural',
     villain: 'es-ES-AlvaroNeural',
     old_female: 'es-ES-ElviraNeural',
   },
   fr: {
-    narrator_female: 'fr-FR-DeniseNeural',
-    narrator_male: 'fr-FR-HenriNeural',
-    child: 'fr-FR-EloiseNeural',
-    villain: 'fr-FR-HenriNeural',
-    old_female: 'fr-FR-DeniseNeural',
+    narrator_female: 'fr-FR-VivienneMultilingualNeural',
+    narrator_male: 'fr-FR-RemyMultilingualNeural',
+    child_male: 'fr-FR-HenriNeural',
+    child_female: 'fr-FR-EloiseNeural',
+    villain: 'fr-FR-RemyMultilingualNeural',
+    old_female: 'fr-FR-VivienneMultilingualNeural',
   },
   it: {
     narrator_female: 'it-IT-ElsaNeural',
-    narrator_male: 'it-IT-DiegoNeural',
-    child: 'it-IT-IsabellaNeural',
-    villain: 'it-IT-DiegoNeural',
+    narrator_male: 'it-IT-GiuseppeMultilingualNeural',
+    child_male: 'it-IT-DiegoNeural',
+    child_female: 'it-IT-IsabellaNeural',
+    villain: 'it-IT-GiuseppeMultilingualNeural',
     old_female: 'it-IT-ElsaNeural',
   },
 };

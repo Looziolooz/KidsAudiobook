@@ -9,7 +9,7 @@ const createSchema = z.object({
   primaryLanguage: z.enum(['en', 'sv', 'de', 'es', 'fr', 'it']),
   languages: z.array(z.enum(['en', 'sv', 'de', 'es', 'fr', 'it'])).min(1).max(6),
   coverStyle: z.enum(['watercolor', 'cartoon', 'storybook', 'manga']),
-  narratorGender: z.enum(['female', 'male', 'child']),
+  narratorGender: z.enum(['female', 'male', 'child_female', 'child_male']),
 });
 
 export async function GET() {

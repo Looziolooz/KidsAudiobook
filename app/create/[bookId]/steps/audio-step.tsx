@@ -36,7 +36,10 @@ export function AudioStep({ book, onRefresh, onLoading }: Props) {
         pageIds: opts.pageIds,
       }),
     });
-    if (!res.ok) setError('Audio generation failed');
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      setError(`${body.error ?? 'Audio generation failed'} ${body.details ?? ''}`.trim());
+    }
     await onRefresh();
     setGenerating(false);
     onLoading(false);

@@ -105,7 +105,7 @@ async function runFlux(prompt: string, aspectRatio: '3:4' | '2:3', seed: number)
       if (!urls[0]) throw new Error('No image returned');
       return urls[0];
     },
-    { maxAttempts: 3, timeout: 45_000, delayMs: 2000 }
+    { maxAttempts: 5, timeout: 120_000, delayMs: 5000 }
   );
   return output;
 }

@@ -34,7 +34,10 @@ export function ImagesStep({ book, onRefresh, onLoading }: Props) {
         generateCover: !!opts.cover,
       }),
     });
-    if (!res.ok) setError('Image generation failed');
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      setError(`${body.error ?? 'Image generation failed'} ${body.details ?? ''}`.trim());
+    }
     await onRefresh();
     setGenerating(false);
     onLoading(false);

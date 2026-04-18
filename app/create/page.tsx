@@ -23,7 +23,7 @@ const schema = z.object({
   targetAge: z.enum(['3-5', '5-7', '7-9', '9-12']),
   primaryLanguage: z.enum(['en', 'sv', 'de', 'es', 'fr', 'it']),
   coverStyle: z.enum(['watercolor', 'cartoon', 'storybook', 'manga']),
-  narratorGender: z.enum(['female', 'male', 'child']),
+  narratorGender: z.enum(['female', 'male', 'child_female', 'child_male']),
 });
 type FormValues = z.infer<typeof schema>;
 
@@ -134,7 +134,7 @@ export default function CreatePage() {
               <div className="space-y-2">
                 <Label>Narrator Voice</Label>
                 <div className="grid grid-cols-3 gap-3">
-                  {(['female', 'male', 'child'] as const).map((g) => (
+                  {(['female', 'male', 'child_female', 'child_male'] as const).map((g) => (
                     <button
                       key={g}
                       type="button"
@@ -143,7 +143,7 @@ export default function CreatePage() {
                         narratorGender === g ? 'border-primary bg-primary/5 text-primary' : 'border-muted hover:border-muted-foreground/50'
                       }`}
                     >
-                      {g === 'child' ? 'Child Voice' : `${g} Voice`}
+                      {g === 'child_female' ? 'Child (F)' : g === 'child_male' ? 'Child (M)' : `${g} Voice`}
                     </button>
                   ))}
                 </div>
